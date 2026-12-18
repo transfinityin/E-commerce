@@ -145,7 +145,15 @@ function createActionLog(dir, { maxBytes = 512 * 1024 } = {}) {
     },
     recent(limit = 50) {
       try {
-        const lines = fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean);
+        const read = (f) => {
+          try {
+            return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean);
+          } catch {
+            return [];
+          }
+        };
+        let lines = read(file);
+        if (lines.length < limit) lines = [...read(`${file}.1`), ...lines];
         return lines
           .slice(-limit)
           .reverse()

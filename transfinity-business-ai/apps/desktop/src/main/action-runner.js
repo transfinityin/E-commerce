@@ -57,7 +57,8 @@ function createActionRunner({ os, log, getSettings, getLastAnswer }) {
       log.append({ action: id, source: src, ok: false, code: 'failed', error: String(err && err.message).slice(0, 200) });
       return { ok: false, code: 'failed', message: `Could not do that: ${err.message}` };
     }
-    log.append({ action: id, source: src, ok: true, params: auth.params });
+    // Notification text is business data: it is shown, never written to the local log.
+    log.append({ action: id, source: src, ok: true, ...(auth.kind === 'open_web' ? { params: auth.params } : {}) });
     return { ok: true, id, params: auth.params, message: describeAction(id, auth.params, settings.language) };
   }
 

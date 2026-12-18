@@ -170,11 +170,9 @@ export async function getCampaignRow(db: TenantDb, id: string): Promise<any> {
 
 export async function getCampaignDetail(db: TenantDb, id: string) {
   const campaign = await getCampaignRow(db, id);
-  const [approved_actions, posts, recent_metrics] = await Promise.all([
-    db.query('SELECT kind, details, approval_id, created_at FROM mkt_approved_actions WHERE campaign_id = $1 ORDER BY created_at DESC LIMIT 50', [id]),
-    db.query('SELECT id, channel, title, scheduled_date, status FROM mkt_posts WHERE campaign_id = $1 ORDER BY scheduled_date NULLS LAST LIMIT 50', [id]),
-    db.query('SELECT metric_date, impressions, reach, clicks, leads, conversions, spend, revenue, source FROM mkt_metrics WHERE campaign_id = $1 ORDER BY metric_date DESC LIMIT 60', [id]),
-  ]);
+  const approved_actions = await db.query('SELECT kind, details, approval_id, created_at FROM mkt_approved_actions WHERE campaign_id = $1 ORDER BY created_at DESC LIMIT 50', [id]);
+  const posts = await db.query('SELECT id, channel, title, scheduled_date, status FROM mkt_posts WHERE campaign_id = $1 ORDER BY scheduled_date NULLS LAST LIMIT 50', [id]);
+  const recent_metrics = await db.query('SELECT metric_date, impressions, reach, clicks, leads, conversions, spend, revenue, source FROM mkt_metrics WHERE campaign_id = $1 ORDER BY metric_date DESC LIMIT 60', [id]);
   return { ...campaign, approved_actions, posts, recent_metrics };
 }
 
@@ -448,7 +446,8 @@ export async function recordMetric(db: TenantDb, userId: string, input: MetricIn
   const channel = input.channel ?? (campaign?.channel as Channel | undefined);
   if (!channel) throw badRequest('Choose a channel (or a campaign, whose channel is then used)');
   const res = await upsertMetric(db, userId, { ...input, channel }, 'manual', null);
-  return { ...(await db.one('SELECT * FROM mkt_metrics WHERE id = $1', [res.id])), replaced_existing: !res.inserted };
+  const row = await db.one<any>('SELECT * FROM mkt_metrics WHERE id = $1', [res.id]);
+  return { ...row, replaced_existing: !res.inserted } as Record<string, any>;
 }
 
 export async function listMetrics(db: TenantDb, f: { from?: string; to?: string; channel?: string; campaignId?: string } = {}) {
@@ -665,13 +664,28 @@ export async function channelViews(db: TenantDb, channel: Channel, from: string,
        FROM mkt_metrics WHERE channel = $1 AND metric_date BETWEEN $2 AND $3`,
       [channel, a, b],
     );
-  const [current, previous] = await Promise.all([q(from, to), q(prevFrom, prevTo)]);
+  const current = await q(from, to);
+  const previous = await q(prevFrom, prevTo);
   const changePct = previous.metric_rows > 0 && previous.impressions > 0 ? Math.round(((current.impressions - previous.impressions) / previous.impressions) * 1000) / 10 : null;
   return { channel, from, to, days, ...current, previous: { from: prevFrom, to: prevTo, ...previous }, changePct };
 }
 
-export async function spendSummary(db: TenantDb, from: string, to: string) {
-  const total = await db.one<any>(
+export interface SpendSummary {
+  from: string;
+  to: string;
+  spend: number;
+  revenue: number;
+  leads: number;
+  metric_rows: number;
+  last_metric_date: string | null;
+  sources: string;
+  byChannel: { channel: Channel; spend: number }[];
+  byCampaign: { id: string; name: string; spend: number; budget: number }[];
+  activeBudget: number;
+  activeCampaigns: number;
+}
+export async function spendSummary(db: TenantDb, from: string, to: string): Promise<SpendSummary> {
+  const total = await db.one<Pick<SpendSummary, 'spend' | 'revenue' | 'leads' | 'metric_rows' | 'last_metric_date' | 'sources'>>(
     `SELECT COALESCE(sum(spend), 0) AS spend, COALESCE(sum(revenue), 0) AS revenue, COALESCE(sum(leads), 0)::int AS leads, count(*)::int AS metric_rows,
             max(metric_date) AS last_metric_date, COALESCE(string_agg(DISTINCT source, ', '), '') AS sources
      FROM mkt_metrics WHERE metric_date BETWEEN $1 AND $2`,

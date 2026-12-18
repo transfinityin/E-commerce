@@ -15,7 +15,6 @@ import {
   buildBudgetProposal,
   buildLaunchProposal,
   buildPublishProposal,
-  buildUtmUrl,
   campaignReport,
   channelReport,
   channelViews,
@@ -30,6 +29,7 @@ import {
   saveUtmLink,
   spendSummary,
   type Channel,
+  type SpendSummary,
 } from './service';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -73,7 +73,7 @@ export const tools: AgentTool[] = [
         return { data: { from, to, channels: rows }, summary: `${rows.length} channel(s) with metrics`, evidence: rows.length ? [metricsEvidence(from, to)] : [], dataGaps: rows.length ? [] : [METRICS_GAP] };
       }
       const v = await channelViews(ctx.db, input.channel, from, to);
-      const label = CHANNEL_LABELS[input.channel];
+      const label = CHANNEL_LABELS[input.channel as Channel];
       return {
         data: v,
         summary: `${label}: ${v.impressions} views in ${from}..${to}`,
@@ -340,7 +340,7 @@ export const intents: RuleIntent[] = [
     ],
     async handle(ctx) {
       const p = parsePeriod(ctx.text, ctx.company.today, 'month');
-      const s = (await ctx.callTool<Awaited<ReturnType<typeof spendSummary>>>('marketing.get_marketing_spend', { from: p.from, to: p.to })).data;
+      const s = (await ctx.callTool<SpendSummary>('marketing.get_marketing_spend', { from: p.from, to: p.to })).data;
       const money = (n: number) => formatMoney(n, ctx.company.currency);
       if (s.metric_rows === 0) {
         return {
@@ -504,5 +504,3 @@ export const snapshot: SnapshotProvider = async (db: TenantDb, company: CompanyC
   if (s.metric_rows === 0) snap.dataGaps.push('No marketing metrics are recorded this month. Enter them in Marketing → Metrics or import a CSV (no live social/ads connection exists).');
   return snap;
 };
-
-export { buildUtmUrl };
