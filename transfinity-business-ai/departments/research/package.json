@@ -1,0 +1,21 @@
+{
+  "name": "@transfinity/dept-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@transfinity/department-kit": "*",
+    "@transfinity/shared": "*",
+    "@transfinity/database": "*",
+    "@transfinity/ai-core": "*",
+    "@transfinity/approval-engine": "*",
+    "@transfinity/company-memory": "*",
+    "@transfinity/integrations": "*",
+    "zod": "^4.6.7"
+  }
+}

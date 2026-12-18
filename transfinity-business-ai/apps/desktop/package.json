@@ -1,0 +1,26 @@
+{
+  "name": "transfinity-desktop",
+  "productName": "Transfinity Assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Transfinity Business AI - native Windows desktop companion (floating AI CEO assistant)",
+  "author": "Transfinity",
+  "license": "UNLICENSED",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/unit/",
+    "test:integration": "node --test test/integration/",
+    "smoke": "node scripts/smoke.js",
+    "icons": "node scripts/generate-icons.js",
+    "dist:win": "npm run icons && electron-builder --win nsis --x64",
+    "dist:dir": "npm run icons && electron-builder --win --dir --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}

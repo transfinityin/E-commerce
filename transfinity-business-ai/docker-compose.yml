@@ -1,0 +1,36 @@
+# Local development services. The apps themselves run with `npm run dev`.
+#   npm run db:up     start PostgreSQL
+#   npm run db:down   stop it (data is kept in the tfai_pgdata volume)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: transfinity_business_ai_db
+    environment:
+      POSTGRES_DB: transfinity
+      POSTGRES_USER: transfinity
+      POSTGRES_PASSWORD: transfinity_dev_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - tfai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transfinity -d transfinity"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # Optional: local LLM. Start with  docker compose --profile ai up -d ollama
+  # then  docker exec -it transfinity_ollama ollama pull llama3.1  and set AI_PROVIDER=ollama in .env
+  ollama:
+    image: ollama/ollama:latest
+    container_name: transfinity_ollama
+    profiles: ["ai"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - tfai_ollama:/root/.ollama
+
+volumes:
+  tfai_pgdata:
+  tfai_ollama:

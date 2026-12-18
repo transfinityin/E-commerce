@@ -1,0 +1,47 @@
+{
+  "name": "transfinity-business-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TRANSFINITY BUSINESS AI — Universal AI CEO platform (monorepo)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "workspaces": [
+    "apps/web",
+    "services/*",
+    "packages/*",
+    "departments/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev -w @transfinity/api",
+    "dev:web": "npm run dev -w @transfinity/web",
+    "dev:workers": "npm run dev -w @transfinity/workers",
+    "build:web": "npm run build -w @transfinity/web",
+    "start": "node scripts/dev.mjs --production",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed-demo.ts",
+    "db:reset": "tsx scripts/migrate.ts --reset",
+    "db:backup": "node scripts/backup.mjs",
+    "db:restore": "node scripts/restore.mjs",
+    "setup": "node scripts/setup.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:security": "vitest run --project security",
+    "test:performance": "vitest run --project performance",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
