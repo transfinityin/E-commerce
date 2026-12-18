@@ -16,7 +16,8 @@ function read(rel: string): string {
 }
 
 export function masterPrompt(): string {
-  return read('MASTER_PROMPT.md');
+  // MASTER_PROMPT.md is the Founder's preserved product brief; the runtime constitution is SYSTEM_PROMPT.md.
+  return read('SYSTEM_PROMPT.md');
 }
 export function departmentPrompt(id: DepartmentId): string {
   return read(path.join('departments', `${id}.md`));

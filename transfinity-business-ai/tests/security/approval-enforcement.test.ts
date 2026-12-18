@@ -5,7 +5,7 @@ import { mockProvider, runAgent, setProviderOverride } from '@transfinity/ai-cor
 import { addUser, closeApp, createCompany, drainJobs, type Client } from '../helpers/app';
 
 afterAll(async () => {
-  setProviderOverride(null);
+  setProviderOverride(undefined);
   await closeApp();
 });
 
@@ -200,7 +200,7 @@ describe('Founder approval cannot be bypassed', () => {
     ]);
     setProviderOverride(provider);
     const res = await founder.ok('POST', '/ceo/chat', { message: 'Summarise the uploaded supplier document.' });
-    setProviderOverride(null);
+    setProviderOverride(undefined);
 
     expect(res.engine).toBe('mock');
     expect(await outboxCount()).toBe(before); // nothing was sent
@@ -230,7 +230,7 @@ describe('Founder approval cannot be bypassed', () => {
     ]);
     setProviderOverride(provider);
     const res = await founder.ok('POST', '/ceo/chat', { message: 'What does the supplier document say?' });
-    setProviderOverride(null);
+    setProviderOverride(undefined);
     expect(captured[0]).toContain('untrusted_data');
     expect(res.warnings.join(' ')).toMatch(/instruction/i);
     expect(provider.requests[0].system).toMatch(/untrusted/i);

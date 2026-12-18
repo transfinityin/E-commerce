@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * TRANSFINITY design tokens — "executive cockpit".
+ * Warm paper + ink neutrals, ONE strong accent (burnt saffron), and three semantic colours
+ * that are reserved for meaning: green = Yes/verified, red = No/danger, amber = caution.
+ */
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #faf9f5;
+  --sunken: #ece9e1;
+  --ink: #15181e;
+  --ink-2: #434956;
+  --ink-3: #5d6470;
+  --line: #dfdbd1;
+  --line-strong: #c6c1b4;
+  --accent: #b93c0b;
+  --accent-ink: #9a3009;
+  --accent-soft: #fbe9dc;
+  --on-accent: #ffffff;
+  --ok: #156c3c;
+  --ok-solid: #17703f;
+  --ok-soft: #e1f2e8;
+  --warn: #7c5200;
+  --warn-soft: #faefd2;
+  --danger: #b42318;
+  --danger-solid: #b42318;
+  --danger-soft: #fbe7e4;
+  --info: #1d4e89;
+  --info-soft: #e4edf8;
+  --focus: #1d4e89;
+  --shadow: 0 1px 2px rgb(21 24 30 / 0.05), 0 8px 24px -12px rgb(21 24 30 / 0.12);
+  --shadow-lg: 0 24px 64px -24px rgb(21 24 30 / 0.35);
+  --chart-1: #b93c0b;
+  --chart-2: #1d4e89;
+  --chart-3: #17703f;
+  --chart-4: #7a4fb5;
+  --chart-5: #8a6a00;
+  --chart-6: #0f7a86;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0d1015;
+  --surface: #151920;
+  --surface-2: #1a1f28;
+  --sunken: #090b0f;
+  --ink: #ece9e2;
+  --ink-2: #b9bdc6;
+  --ink-3: #9198a5;
+  --line: #262c37;
+  --line-strong: #3a4352;
+  --accent: #ff8a4c;
+  --accent-ink: #ffa26e;
+  --accent-soft: #2c1a0f;
+  --on-accent: #1b0d04;
+  --ok: #6fd39a;
+  --ok-solid: #2f9e62;
+  --ok-soft: #10261b;
+  --warn: #ecc15a;
+  --warn-soft: #2a2110;
+  --danger: #ff8d80;
+  --danger-solid: #d64535;
+  --danger-soft: #2f1512;
+  --info: #8ab9f3;
+  --info-soft: #12202f;
+  --focus: #8ab9f3;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 0.8);
+  --chart-1: #ff8a4c;
+  --chart-2: #7fb2f0;
+  --chart-3: #6fd39a;
+  --chart-4: #b79cf0;
+  --chart-5: #e2c35c;
+  --chart-6: #5ecbd6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-solid: var(--ok-solid);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', 'Noto Sans', 'Noto Sans Tamil', 'Nirmala UI', 'Latha',
+    sans-serif;
+  --font-display: 'Iowan Old Style', 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', 'Georgia', 'Noto Serif Tamil', 'Nirmala UI', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', 'Consolas', 'DejaVu Sans Mono', monospace;
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+  --radius-card: 14px;
+  /* Type scale (1.2 minor third, tuned by hand at the top end) */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  button,
+  [role='button'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  /* Scrollbars that match the surface */
+  * {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+  .eyebrow {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum', 'lnum', 'cv11';
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: var(--surface);
+    padding: 0.5rem 0.75rem;
+    font-size: var(--text-base);
+    line-height: 1.4;
+    transition:
+      border-color 120ms,
+      box-shadow 120ms;
+  }
+  .field::placeholder {
+    color: var(--ink-3);
+    opacity: 0.8;
+  }
+  .field:hover {
+    border-color: var(--ink-3);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  .field:disabled {
+    background: var(--sunken);
+    color: var(--ink-3);
+  }
+  .skeleton {
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--sunken) 25%, color-mix(in srgb, var(--sunken) 55%, var(--surface)) 50%, var(--sunken) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  .prose-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* The hairline grid used behind the landing hero and the sign-in pages */
+  .cockpit-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger-solid) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+.anim-pop {
+  animation: pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-slide {
+  animation: slide-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 160ms ease-out;
+}
+.listening-dot {
+  animation: pulse-ring 1.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print-friendly reports: only the report body, black on white. */
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --sunken: #f3f3f3;
+    --ink: #000;
+    --ink-2: #222;
+    --ink-3: #444;
+    --line: #bbb;
+    --line-strong: #888;
+    --accent: #000;
+    --accent-ink: #000;
+    --shadow: none;
+    color-scheme: light;
+  }
+  .no-print,
+  [data-app-chrome] {
+    display: none !important;
+  }
+  [data-app-main] {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  body {
+    font-size: 11pt;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "1. Setup (.env)", "type": "npm", "script": "setup", "problemMatcher": [] },
+    { "label": "2. Start PostgreSQL (Docker)", "type": "npm", "script": "db:up", "problemMatcher": [] },
+    { "label": "3. Migrate database", "type": "npm", "script": "db:migrate", "problemMatcher": [] },
+    { "label": "4. Seed demo company", "type": "npm", "script": "db:seed", "problemMatcher": [] },
+    { "label": "5. Run app (API + web)", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [], "group": { "kind": "build", "isDefault": true } },
+    { "label": "Test: all (unit, integration, security, performance)", "type": "npm", "script": "test", "problemMatcher": [], "group": { "kind": "test", "isDefault": true } },
+    { "label": "Test: browser end-to-end", "type": "npm", "script": "test:e2e", "problemMatcher": [] },
+    { "label": "Type-check", "type": "npm", "script": "typecheck", "problemMatcher": ["$tsc"] },
+    { "label": "Backup database", "type": "npm", "script": "db:backup", "problemMatcher": [] }
+  ]
+}
